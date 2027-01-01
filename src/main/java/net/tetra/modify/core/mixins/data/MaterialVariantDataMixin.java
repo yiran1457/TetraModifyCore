@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import se.mickelus.tetra.module.data.ImprovementData;
+import se.mickelus.tetra.module.data.VariantData;
 import se.mickelus.tetra.module.data.MaterialData;
 import se.mickelus.tetra.module.data.MaterialMultiplier;
 import se.mickelus.tetra.module.data.MaterialVariantData;
@@ -17,7 +17,7 @@ public class MaterialVariantDataMixin {
     public MaterialMultiplier extract;
 
     @Inject(method = "combine", at = @At("RETURN"))
-    private void tmc$combine(MaterialData material, CallbackInfoReturnable<ImprovementData> cir) {
+    private void tmc$combine(MaterialData material, CallbackInfoReturnable<VariantData> cir) {
         if (cir.getReturnValue() instanceof IMaterialInfoProvider provider) {
             provider.setMaterialMultiplier(extract);
             provider.setMaterialData(material);

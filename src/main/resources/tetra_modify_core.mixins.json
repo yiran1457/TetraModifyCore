@@ -2,27 +2,30 @@
   "required": true,
   "minVersion": "0.8",
   "package": "net.tetra.modify.core.mixins",
-  "refmap": "tetra_modify_core.refmap.json",
-  "compatibilityLevel": "JAVA_17",
+  "compatibilityLevel": "JAVA_21",
   "plugin": "net.tetra.modify.core.mixins.MixinConfigPlugin",
   "mixins": [
     "IModularItemMixin",
     "LivingEntityMixin",
     "PlayerMixin",
-    "client.ForgeHooksClientMixin",
     "data.LockedRequirementMixin",
     "data.MaterialImprovementDataMixin",
     "data.MaterialVariantDataMixin",
     "data.VariantDataMixin",
-    "gui.element.GuiElementMixin",
     "modular.ModularBowItemMixin",
     "modular.ModularCrossbowItemMixin"
   ],
   "client": [
     "GuiStatBarMixin",
     "client.HoloItemsGuiMixin",
+    "client.IModularItemClientMixin",
     "gui.WorkbenchScreenMixin",
-    "toolbelt.ToolbeltScreenMixin"
+    "toolbelt.ToolbeltScreenMixin",
+    "client.ForgeHooksClientMixin",
+    "gui.element.GuiElementMixin",
+    "client.HoloCraftRootGuiMixin",
+    "client.HolosphereCraftStateMixin",
+    "client.HoloItemGuiAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

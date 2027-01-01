@@ -26,8 +26,8 @@ public class MixinConfigPlugin implements IMixinConfigPlugin {
         if (config.thread == 0 && mixinClassName.endsWith("GuiStatBarMixin")) {
             return false;
         }
-        if (!config.bowModify) {
-            return !mixinClassName.endsWith("ModularBowItem") && !mixinClassName.endsWith("ModularCrossbowItem");
+        if (!config.bowModify && (mixinClassName.endsWith("ModularBowItemMixin") || mixinClassName.endsWith("ModularCrossbowItemMixin"))) {
+            return false;
         }
         if (!config.alwaysNeedsWrapTooltip) {
             return !mixinClassName.endsWith("ForgeHooksClientMixin");

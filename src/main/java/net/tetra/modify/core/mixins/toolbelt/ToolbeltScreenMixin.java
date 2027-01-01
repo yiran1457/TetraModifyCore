@@ -30,8 +30,6 @@ public abstract class ToolbeltScreenMixin extends AbstractContainerScreen<Toolbe
 
     @Unique
     public Slot tmc$getSlotAt(int index) {
-        return getMenu().slots.stream().filter(slot -> slot.getSlotIndex() == index)
-                .findFirst()
-                .orElse(null);
+        return getMenu().getSlotAt(index, Inventory.class);
     }
 }

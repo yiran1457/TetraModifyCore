@@ -4,16 +4,15 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ProjectileWeaponItem;
-import net.minecraftforge.common.ForgeHooks;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.eventbus.api.Cancelable;
-import net.minecraftforge.eventbus.api.Event;
+import net.neoforged.bus.api.Event;
+import net.neoforged.bus.api.ICancellableEvent;
+import net.neoforged.neoforge.common.CommonHooks;
+import net.neoforged.neoforge.common.NeoForge;
 import se.mickelus.tetra.items.modular.IModularItem;
 
 import java.util.function.Predicate;
 
-@Cancelable
-public class ModularGetterProjectileEvent extends Event {
+public class ModularGetterProjectileEvent extends Event implements ICancellableEvent {
     public IModularItem modularItem;
     public ItemStack modularStack;
     public Player shooter;
@@ -31,7 +30,7 @@ public class ModularGetterProjectileEvent extends Event {
 
     public static ItemStack onGetter(IModularItem iModularItem, Player instance, ItemStack shootable, ItemStack bowStack) {
         var event = new ModularGetterProjectileEvent(iModularItem, bowStack, instance);
-        if (MinecraftForge.EVENT_BUS.post(event)) {
+        if (NeoForge.EVENT_BUS.post(event).isCanceled()) {
             return ItemStack.EMPTY;
         }
         if (!event.isHandle()) {
@@ -42,18 +41,18 @@ public class ModularGetterProjectileEvent extends Event {
             ItemStack itemstack = ProjectileWeaponItem.getHeldProjectile(instance, predicate);
             if (!itemstack.isEmpty()) {
                 //先用着，不确定会不会有mod强转导致崩溃
-                return ForgeHooks.getProjectile(instance, bowStack, itemstack);
+                return CommonHooks.getProjectile(instance, bowStack, itemstack);
             } else {
                 predicate = event.getAllSupportedProjectiles();
 
                 for (int i = 0; i < instance.getInventory().getContainerSize(); ++i) {
                     ItemStack itemstack1 = instance.getInventory().getItem(i);
                     if (predicate.test(itemstack1)) {
-                        return ForgeHooks.getProjectile(instance, bowStack, itemstack1);
+                        return CommonHooks.getProjectile(instance, bowStack, itemstack1);
                     }
                 }
 
-                return ForgeHooks.getProjectile(instance, bowStack, instance.getAbilities().instabuild ? new ItemStack(Items.ARROW) : ItemStack.EMPTY);
+                return CommonHooks.getProjectile(instance, bowStack, instance.getAbilities().instabuild ? new ItemStack(Items.ARROW) : ItemStack.EMPTY);
             }
         }
     }

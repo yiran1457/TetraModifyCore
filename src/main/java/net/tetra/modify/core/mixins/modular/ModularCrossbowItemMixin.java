@@ -10,20 +10,23 @@ import net.tetra.modify.api.event.ModularGetterProjectileEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import se.mickelus.tetra.items.modular.impl.crossbow.ModularCrossbowItem;
+import se.mickelus.tetra.items.modular.impl.crossbow.ModularCrossbowItemImpl;
 
-@Mixin(ModularCrossbowItem.class)
+@Mixin(ModularCrossbowItemImpl.class)
 public class ModularCrossbowItemMixin {
     @Shadow(remap = false)
     protected ItemStack shootableDummy;
 
-    @WrapOperation(method = "reload", at = @At(value = "INVOKE", target = "Lse/mickelus/tetra/items/modular/impl/crossbow/ModularCrossbowItem;findAmmo(Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/item/ItemStack;"),remap = false)
-    private ItemStack tmc$reload$findAmmo(ModularCrossbowItem instance, LivingEntity entity, Operation<ItemStack> original, @Local(argsOnly = true) ItemStack crossbowStack) {
-        return ModularGetterProjectileEvent.onGetter(instance, (Player) entity, shootableDummy, crossbowStack);
+    @WrapOperation(method = "reload", at = @At(value = "INVOKE", target = "Lse/mickelus/tetra/items/modular/impl/crossbow/ModularCrossbowItemImpl;findAmmo(Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/item/ItemStack;"),remap = false)
+    private ItemStack tmc$reload$findAmmo(ModularCrossbowItemImpl instance, LivingEntity entity, Operation<ItemStack> original, @Local(argsOnly = true) ItemStack crossbowStack) {
+        if (entity instanceof Player player) {
+            return ModularGetterProjectileEvent.onGetter(instance, player, shootableDummy, crossbowStack);
+        }
+        return original.call(instance, entity);
     }
 
-    @WrapOperation(method = "use", at = @At(value = "INVOKE", target = "Lse/mickelus/tetra/items/modular/impl/crossbow/ModularCrossbowItem;findAmmo(Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/item/ItemStack;",remap = false))
-    private ItemStack tmc$use$findAmmo(ModularCrossbowItem instance, LivingEntity entity, Operation<ItemStack> original, @Local(name = "itemstack") ItemStack itemstack) {
+    @WrapOperation(method = "use", at = @At(value = "INVOKE", target = "Lse/mickelus/tetra/items/modular/impl/crossbow/ModularCrossbowItemImpl;findAmmo(Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/item/ItemStack;",remap = false))
+    private ItemStack tmc$use$findAmmo(ModularCrossbowItemImpl instance, LivingEntity entity, Operation<ItemStack> original, @Local(name = "itemstack") ItemStack itemstack) {
         return ModularGetterProjectileEvent.onGetter(instance, (Player) entity, shootableDummy, itemstack);
     }
 }
